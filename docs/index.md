@@ -1,0 +1,69 @@
+# Kubernetes Observability Lab
+
+A self-hosted Kubernetes observability environment built with
+Kubernetes, kubeadm, containerd and the Elastic Stack.
+
+Monitor Kubernetes infrastructure, collect container logs, analyse
+metrics and detect deployment availability failures through Kibana.
+
+[Explore Architecture](architecture/overview.md)
+[Getting Started](installation/virtual-machines.md)
+
+---
+
+## Project at a Glance
+
+| Component | Implementation |
+|---|---|
+| Host | Fedora Linux |
+| Virtualization | KVM / libvirt |
+| Guest OS | AlmaLinux 10.3 |
+| Kubernetes | v1.37.4 |
+| Container Runtime | containerd 2.4.3 |
+| Networking | Flannel |
+| Logging | Filebeat + Logstash |
+| Metrics | Metricbeat |
+| Storage and Search | Elasticsearch 9.6.0 |
+| Visualization | Kibana 9.6.0 |
+
+## Infrastructure Overview
+
+The lab uses three virtual machines connected through a libvirt
+internal network.
+
+| Node | Address | Responsibility |
+|---|---|---|
+| k8s-master | 192.168.100.10 | Kubernetes control plane |
+| k8s-worker | 192.168.100.11 | Kubernetes workloads |
+| elk-server | 192.168.100.12 | Elastic Stack |
+
+Network: `192.168.100.0/24`
+
+Gateway: `192.168.100.1`
+
+## Observability Architecture
+
+### Logging
+
+Container logs are collected from Kubernetes nodes using Filebeat.
+
+```mermaid
+flowchart TD
+    A["Kubernetes Container Logs"] --> B["Filebeat DaemonSet"]
+    B --> C["Logstash"]
+    C --> D["Elasticsearch"]
+    D --> E["Kibana"]
+```
+
+### Metrics
+
+```mermaid
+flowchart TD
+    A["Kubernetes Nodes and Workloads"] --> B["Metricbeat DaemonSet"]
+    B --> C["Elasticsearch"]
+    C --> D["Kibana"]
+
+    E["Kubernetes API"] --> F["kube-state-metrics"]
+    F --> G["Metricbeat State Collector"]
+    G --> C
+```
