@@ -1,4 +1,12 @@
+# Architecture Overview
 
+## Kubernetes cluster architecture
+
+The diagram below shows the two-node Kubernetes cluster, its control-plane components, workloads, networking, and observability agents.
+
+![Kubernetes cluster architecture](../assets/images/kubernetes-architecture.svg)
+
+---
 
 ## Observability data flow
 
