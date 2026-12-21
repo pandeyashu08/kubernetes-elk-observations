@@ -13,6 +13,11 @@ virtualized Linux environment.
 
 ---
 
+![Conceptual isometric illustration of the Kubernetes Observability Lab](docs/assets/images/hero-architecture.png)
+
+*Conceptual illustration: simplified, not to scale.*
+
+
 ## Project Overview
 
 The environment consists of three AlmaLinux 10.3 virtual machines running

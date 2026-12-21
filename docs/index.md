@@ -11,6 +11,10 @@ metrics and detect deployment availability failures through Kibana.
 
 ---
 
+![Conceptual isometric illustration of the Kubernetes Observability Lab](assets/images/hero-architecture.png)
+
+*Conceptual illustration: simplified, not to scale.*
+
 ## Project at a Glance
 
 | Component | Implementation |
