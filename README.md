@@ -26,7 +26,7 @@ on a Fedora host using KVM/libvirt.
 | Virtual Machine | Role | IP Address | RAM | vCPU |
 |---|---|---|---:|---:|
 | k8s-master | Kubernetes control plane | 192.168.100.10 | 2 GB | 2 |
-| k8s-worker | Kubernetes worker | 192.168.100.11 | 3 GB | 2 |
+| k8s-worker | Kubernetes worker | 192.168.100.11 | 2 GB | 2 |
 | elk-server | Elastic Stack | 192.168.100.12 | 6 GB | 2 |
 
 The ELK server reports approximately 5.5 GiB usable memory.
@@ -123,7 +123,7 @@ sent**. The alert is visible inside Kibana only.
 
 ## Startup and Recovery
 
-Four helper scripts support recovery and verification after a reboot:
+Four helper scripts are used on the lab VMs for recovery and verification after a reboot:
 
 | Script | Runs on |
 |---|---|
@@ -132,10 +132,9 @@ Four helper scripts support recovery and verification after a reboot:
 | `k8s-worker-startup.sh` | k8s-worker |
 | `observability-health-check.sh` | k8s-master |
 
-Services that are enabled in systemd start automatically after a reboot.
-The scripts are recovery and verification helpers, not a requirement for
-normal startup. Script sources will be published in `scripts/` after a
-review for sensitive data.
+Services enabled in systemd start automatically after a reboot.
+
+These scripts provide additional recovery and verification steps; they are not required for normal systemd startup. The operational script files are maintained on their respective lab VMs and are not included in this repository.
 
 ## Security Notes
 
