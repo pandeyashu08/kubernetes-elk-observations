@@ -14,9 +14,25 @@ In this Kubernetes Observability Lab, Kibana is used to explore collected logs a
 | Server | elk-server |
 | Version | 9.6.0 |
 | URL | `http://192.168.100.12:5601` |
-| Dashboard | Kubernetes Observability \| Modern Dashboard |
+| Dashboard | Kubernetes Observability \| Operations Center v5 |
 
-## 2. Access Kibana
+## 2. Dashboard Preview
+
+The following screenshots are from the running lab environment.
+
+### Observability Dashboard
+
+![Kibana Kubernetes observability dashboard overview](../assets/images/kibana-dashboard-overview.webp)
+
+*Dashboard overview showing the lab's observability interface and cluster information.*
+
+### Kubernetes Log Analytics
+
+![Kibana Kubernetes log analytics](../assets/images/kibana-dashboard-logs.webp)
+
+*Log event analysis, including event volume over time and distribution across Kubernetes nodes and namespaces.*
+
+## 3. Access Kibana
 
 Open the following address from a machine that can reach the lab's internal network:
 
@@ -40,7 +56,7 @@ Check the service logs:
 sudo journalctl -u kibana -n 100 --no-pager
 ```
 
-## 3. Observability Data Sources
+## 4. Observability Data Sources
 
 The lab collects two main categories of observability data.
 
@@ -63,7 +79,7 @@ Kubernetes containers → Filebeat → Logstash → Elasticsearch → Kibana
 
 Kubernetes nodes and cluster resources → Metricbeat → Elasticsearch → Kibana
 
-## 4. Elasticsearch Index Patterns
+## 5. Elasticsearch Index Patterns
 
 The lab uses the following index patterns:
 
@@ -87,25 +103,6 @@ GET _cat/indices/k8s-logs-*,metricbeat-*?v
 ```
 
 The request requires appropriate Elasticsearch authentication.
-
-## 5. Kubernetes Observability Dashboard
-
-The lab dashboard is named:
-
-`Kubernetes Observability | Modern Dashboard`
-
-It provides a central view of Kubernetes observability information.
-
-Useful monitoring areas include:
-
-- Kubernetes node health
-- Pod status and resource information
-- Deployment availability
-- Container and infrastructure metrics
-- Kubernetes application logs
-- Cluster resource state
-
-The exact visualization names, panel configurations and saved-object identifiers should be documented from the actual Kibana dashboard export rather than assumed.
 
 ## 6. Exploring Kubernetes Logs
 

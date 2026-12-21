@@ -15,6 +15,27 @@ metrics and detect deployment availability failures through Kibana.
 
 *Conceptual illustration: simplified, not to scale.*
 
+## Observability in Action
+
+The following screenshots are from the running Kibana environment, showing collected Kubernetes log data and the observability dashboard.
+
+### Cluster Dashboard
+
+![Kibana Kubernetes observability dashboard overview](assets/images/kibana-dashboard-overview.webp)
+
+*Cluster observability dashboard with the logging pipeline, telemetry sources and data views.*
+
+### Log Analytics
+
+![Kibana log analytics panels](assets/images/kibana-dashboard-logs.webp)
+
+*Log event volume over time, distribution by Kubernetes node and namespace, and workload log analysis.*
+
+For dashboard configuration and implementation details, see the
+[Kibana Dashboard Guide](configuration/kibana-dashboard.md).
+
+---
+
 ## Project at a Glance
 
 | Component | Implementation |
