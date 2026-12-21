@@ -8,7 +8,7 @@ k8s: "Kubernetes cluster (k8s-master and k8s-worker)" {
   style.border-radius: 12
 
   logs: "Container logs\n/var/log/containers/*.log"
-  filebeat: "Filebeat\nDaemonSet"
+  filebeat: "Filebeat\nsystemd service\non each node"
   nodes: "Nodes and workloads\n(node, system, pod,\ncontainer, volume)"
   metricbeat: "Metricbeat\nDaemonSet"
   api: "Kubernetes API"

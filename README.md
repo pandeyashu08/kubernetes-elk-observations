@@ -46,7 +46,7 @@ Filebeat, enriched with Kubernetes metadata and sent to Logstash
 
 ```mermaid
 flowchart LR
-    A["Container logs"] --> B["Filebeat DaemonSet"]
+    A["Container logs"] --> B["Filebeat (systemd service on each node)"]
     B --> C["Logstash"]
     C --> D["Elasticsearch"]
     D --> E["Kibana"]
@@ -82,7 +82,7 @@ flowchart LR
 | Search and storage | Elasticsearch 9.6.0 |
 | Log processing | Logstash 9.6.0 |
 | Visualization | Kibana 9.6.0 |
-| Log shipper | Filebeat 9.6.0 (DaemonSet) |
+| Log shipper | Filebeat 9.6.0 (systemd service on each node) |
 | Metrics shipper | Metricbeat 9.6.0 (DaemonSet and state-collector Deployment) |
 | Object-state metrics source | kube-state-metrics v2.21.0 |
 | Documentation | Markdown, Zensical, GitHub Pages, GitHub Actions |

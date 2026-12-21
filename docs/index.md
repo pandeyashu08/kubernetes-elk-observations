@@ -53,7 +53,7 @@ Container logs are collected from Kubernetes nodes using Filebeat.
 
 ```mermaid
 flowchart TD
-    A["Kubernetes Container Logs"] --> B["Filebeat DaemonSet"]
+    A["Kubernetes Container Logs"] --> B["Filebeat (systemd service on each node)"]
     B --> C["Logstash"]
     C --> D["Elasticsearch"]
     D --> E["Kibana"]
