@@ -1,73 +1,61 @@
 # Kubernetes Observability Lab
 
-A self-hosted Kubernetes observability environment built with **Kubernetes, kubeadm, containerd and the Elastic Stack**, running on Fedora with KVM/libvirt.
+A self-hosted Kubernetes observability lab built with **Kubernetes, kubeadm, containerd and the Elastic Stack** on Fedora KVM/libvirt.
 
-Centralized logging, infrastructure metrics, Kubernetes workload visibility and alerting — brought together in one virtualized Linux lab.
+Centralized logging, infrastructure metrics, workload visibility and alerting in one virtualized Linux environment.
 
-## Dashboard Preview
+## Dashboard
 
-\<p align="center">   \<img src="docs/assets/images/kibana-dashboard-overview\.webp" alt="Kubernetes Observability Dashboard" width="100%">   \<em>Cluster overview — Kibana observability dashboard\</em> \</p>
+![Kubernetes Observability Dashboard](docs/assets/images/kibana-dashboard-overview.webp)
 
-\<p align="center">   \<img src="docs/assets/images/kibana-dashboard-logs.webp" alt="Kubernetes Log Analytics" width="100%">   \<em>Log analytics — event activity and node-level log distribution\</em> \</p>
+![Kubernetes Log Analytics](docs/assets/images/kibana-dashboard-logs.webp)
 
 ## Architecture
 
-\<p align="center">   \<img src="docs/assets/images/observability-data-flow\.svg" alt="Observability Data Flow" width="100%"> \</p>
+![Observability Data Flow](docs/assets/images/observability-data-flow.svg)
 
-| Pipeline          | Data flow                                                        |
-| ----------------- | ---------------------------------------------------------------- |
-| **Logging**       | Kubernetes → Filebeat → Logstash → Elasticsearch → Kibana        |
-| **Metrics**       | Metricbeat → Elasticsearch → Kibana                              |
-| **Cluster state** | Kubernetes API → kube-state-metrics → Metricbeat → Elasticsearch |
+| Pipeline | Data flow |
+|---|---|
+| Logging | Kubernetes → Filebeat → Logstash → Elasticsearch → Kibana |
+| Metrics | Metricbeat → Elasticsearch → Kibana |
+| Cluster state | Kubernetes API → kube-state-metrics → Metricbeat → Elasticsearch |
 
-## What the Lab Demonstrates
+## Key Features
 
-- Kubernetes cluster deployment using **kubeadm, containerd and Flannel**.
-- Centralized container and node log collection using **Filebeat and Logstash**.
-- Infrastructure and Kubernetes metrics collection using **Metricbeat**.
-- Workload and object-state monitoring using **kube-state-metrics**.
-- Kibana dashboards for log and metrics exploration.
-- An **ES|QL-based alert** for Deployment replica availability.
+- **Kubernetes:** kubeadm, containerd, Flannel.
+- **Logging:** Filebeat → Logstash → Elasticsearch → Kibana.
+- **Metrics:** Metricbeat DaemonSet with direct Elasticsearch output.
+- **Cluster state:** kube-state-metrics and Metricbeat state collector.
+- **Dashboards:** Kibana log and metrics exploration.
+- **Alerting:** ES|QL alert for Deployment replica availability.
 
 ## Technology Stack
 
-| Component         | Technology                 |
-| ----------------- | -------------------------- |
-| Host              | Fedora Linux               |
-| Virtualization    | KVM / libvirt              |
-| Guest OS          | AlmaLinux 10.3             |
-| Kubernetes        | v1.37.4                    |
-| Container runtime | containerd 2.4.3           |
-| Pod networking    | Flannel                    |
-| Observability     | Elastic Stack 9.6.0        |
-| Metrics source    | kube-state-metrics v2.21.0 |
+| Component | Version / Technology |
+|---|---|
+| Host / Virtualization | Fedora / KVM-libvirt |
+| Guest OS | AlmaLinux 10.3 |
+| Kubernetes | v1.37.4 |
+| containerd | 2.4.3 |
+| Elastic Stack | 9.6.0 |
+| kube-state-metrics | v2.21.0 |
+| Networking | Flannel |
 
-**Infrastructure:** Three virtual machines — Kubernetes control plane, Kubernetes worker and Elastic Stack server.
+**Infrastructure:** 3 VMs — Kubernetes control plane, worker and Elastic Stack server.
 
 ## Documentation
 
-The project documentation covers architecture, installation, configuration, operations, validation and troubleshooting.
+**[📚 Complete Project Documentation](https://pandeyashu08.github.io/kubernetes-elk-observations/)**
 
-[**📚 Open the Complete Project Documentation**](https://pandeyashu08.github.io/kubernetes-elk-observations/)
+[Architecture](docs/architecture/overview.md) · [VM Setup](docs/installation/virtual-machines.md) · [Kubernetes](docs/installation/kubernetes.md) · [Elastic Stack](docs/installation/elk-stack.md) · [Kibana](docs/configuration/kibana-dashboard.md) · [Validation](docs/operations/validation.md) · [Troubleshooting](docs/troubleshooting/common-issues.md)
 
-| Guide                                                      | Description                     |
-| ---------------------------------------------------------- | ------------------------------- |
-| [Architecture](docs/architecture/overview.md)              | System design and data flow     |
-| [VM Setup](docs/installation/virtual-machines.md)          | Virtual machine infrastructure  |
-| [Kubernetes Setup](docs/installation/kubernetes.md)        | Cluster installation            |
-| [Elastic Stack Setup](docs/installation/elk-stack.md)      | Logging and observability stack |
-| [Kibana Dashboard](docs/configuration/kibana-dashboard.md) | Dashboards and log exploration  |
-| [Validation](docs/operations/validation.md)                | Lab health checks               |
-| [Troubleshooting](docs/troubleshooting/common-issues.md)   | Issues and solutions            |
+## Notes
 
-## Scope and Limitations
-
-- Self-hosted learning and experimentation lab, not a production deployment.
-- One control-plane node and one worker node; no high availability.
-- The replica-availability alert was tested in Kibana. External email or messaging notifications are not configured.
-- Some lab Metricbeat configurations disable TLS certificate verification; this is not recommended for production.
-- Operational helper scripts are maintained on the lab VMs and are not included in the repository.
+- Learning lab, not a production deployment; one control plane and one worker, without HA.
+- Replica-availability alert tested in Kibana; no external notification integration.
+- Some lab Metricbeat configurations disable TLS certificate verification.
+- Operational helper scripts reside on the VMs and are not included in this repository.
 
 ---
 
-*Built to explore Kubernetes operations, Linux infrastructure and practical observability with the Elastic Stack.*
+*Hands-on exploration of Kubernetes operations, Linux infrastructure and Elastic Stack observability.*
