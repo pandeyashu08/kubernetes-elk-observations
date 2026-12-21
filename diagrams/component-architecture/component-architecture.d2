@@ -1,0 +1,134 @@
+direction: right
+style.fill: "#0a1630"
+
+# --------------------------------------------------
+# Kubernetes cluster
+# --------------------------------------------------
+
+k8s: "Kubernetes cluster | AlmaLinux 10.3" {
+  direction: down
+  style.fill: "#0d1f45"
+  style.stroke: "#2f6fe4"
+  style.font-color: "#9fc2ff"
+  style.border-radius: 12
+
+  master: "k8s-master | Control plane | 192.168.100.10" {
+    direction: down
+    style.fill: "#102b50"
+    style.stroke: "#2f6fe4"
+    style.font-color: "#c9dcff"
+
+    control: "Kubernetes control plane\nAPI server · scheduler\ncontroller manager · etcd"
+
+    filebeat_master: "Filebeat 9.6.0\nsystemd service\nReads container logs"
+
+    control.style.fill: "#102b50"
+    control.style.stroke: "#2f6fe4"
+    control.style.font-color: "#c9dcff"
+
+    filebeat_master.style.fill: "#3a2208"
+    filebeat_master.style.stroke: "#ff9f1c"
+    filebeat_master.style.font-color: "#ffe2b8"
+  }
+
+  worker: "k8s-worker | Worker node | 192.168.100.11" {
+    direction: down
+    style.fill: "#102b50"
+    style.stroke: "#2f6fe4"
+    style.font-color: "#c9dcff"
+
+    filebeat_worker: "Filebeat 9.6.0\nsystemd service\nReads container logs"
+    ksm: "kube-state-metrics 2.21.0\nDeployment"
+    state: "Metricbeat 9.6.0\nState collector Deployment"
+
+    filebeat_worker.style.fill: "#3a2208"
+    filebeat_worker.style.stroke: "#ff9f1c"
+    filebeat_worker.style.font-color: "#ffe2b8"
+
+    ksm.style.fill: "#0b3320"
+    ksm.style.stroke: "#2ecc71"
+    ksm.style.font-color: "#c9f5dc"
+
+    state.style.fill: "#0b3320"
+    state.style.stroke: "#2ecc71"
+    state.style.font-color: "#c9f5dc"
+  }
+
+  metricbeat: "Metricbeat 9.6.0\nDaemonSet\nRuns on both nodes"
+  metricbeat.style.fill: "#0b3320"
+  metricbeat.style.stroke: "#2ecc71"
+  metricbeat.style.font-color: "#c9f5dc"
+
+  # Kubernetes state collection
+  master.control -> worker.ksm: "Kubernetes API"
+  worker.ksm -> worker.state: "Metrics endpoint"
+}
+
+# --------------------------------------------------
+# Elastic Stack server
+# --------------------------------------------------
+
+elk: "Elastic Stack server | AlmaLinux 10.3 | 192.168.100.12" {
+  direction: down
+  style.fill: "#0d1f45"
+  style.stroke: "#00b4d8"
+  style.font-color: "#9fe8ff"
+  style.border-radius: 12
+
+  logstash: "Logstash 9.6.0\nBeats input :5044"
+  elasticsearch: "Elasticsearch 9.6.0\nHTTPS :9200\nLogs and metrics storage"
+  kibana: "Kibana 9.6.0\nHTTP :5601\nDashboards and alerting"
+
+  logstash.style.fill: "#3a2208"
+  logstash.style.stroke: "#ff9f1c"
+  logstash.style.font-color: "#ffe2b8"
+
+  elasticsearch.style.fill: "#0b2a45"
+  elasticsearch.style.stroke: "#00b4d8"
+  elasticsearch.style.font-color: "#d8f6ff"
+
+  kibana.style.fill: "#0b2a45"
+  kibana.style.stroke: "#00b4d8"
+  kibana.style.font-color: "#d8f6ff"
+
+  logstash -> elasticsearch: "Processed logs"
+  elasticsearch -> kibana: "Queries and results"
+}
+
+# --------------------------------------------------
+# Cross-system data flows
+# --------------------------------------------------
+
+k8s.master.filebeat_master -> elk.logstash: "Beats :5044" {
+  style.stroke: "#ff9f1c"
+  style.stroke-width: 3
+  style.font-color: "#ffe2b8"
+}
+
+k8s.worker.filebeat_worker -> elk.logstash: "Beats :5044" {
+  style.stroke: "#ff9f1c"
+  style.stroke-width: 3
+  style.font-color: "#ffe2b8"
+}
+
+k8s.metricbeat -> elk.elasticsearch: "HTTPS :9200 | Node and workload metrics" {
+  style.stroke: "#2ecc71"
+  style.stroke-width: 3
+  style.font-color: "#c9f5dc"
+}
+
+k8s.worker.state -> elk.elasticsearch: "HTTPS :9200 | Kubernetes state metrics" {
+  style.stroke: "#2ecc71"
+  style.stroke-width: 3
+  style.font-color: "#c9f5dc"
+}
+
+# --------------------------------------------------
+# Legend
+# --------------------------------------------------
+
+legend: "Orange = logging pipeline via Logstash\nGreen = metrics pipelines directly to Elasticsearch\nBlue / cyan = Kubernetes and Elastic Stack components" {
+  shape: text
+  style.font-color: "#9fb4d8"
+  style.font-size: 15
+}
