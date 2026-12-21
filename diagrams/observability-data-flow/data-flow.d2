@@ -1,0 +1,79 @@
+direction: right
+style.fill: "#0a1630"
+
+k8s: "Kubernetes cluster (k8s-master and k8s-worker)" {
+  style.fill: "#0d1f45"
+  style.stroke: "#2f6fe4"
+  style.font-color: "#9fc2ff"
+  style.border-radius: 12
+
+  logs: "Container logs\n/var/log/containers/*.log"
+  filebeat: "Filebeat\nDaemonSet"
+  nodes: "Nodes and workloads\n(node, system, pod,\ncontainer, volume)"
+  metricbeat: "Metricbeat\nDaemonSet"
+  api: "Kubernetes API"
+  ksm: "kube-state-metrics"
+  state: "Metricbeat\nstate collector\n(Deployment)"
+
+  logs.style.fill: "#3a2208"
+  logs.style.stroke: "#ff9f1c"
+  logs.style.font-color: "#ffe2b8"
+  filebeat.style.fill: "#3a2208"
+  filebeat.style.stroke: "#ff9f1c"
+  filebeat.style.font-color: "#ffe2b8"
+
+  nodes.style.fill: "#0b3320"
+  nodes.style.stroke: "#2ecc71"
+  nodes.style.font-color: "#c9f5dc"
+  metricbeat.style.fill: "#0b3320"
+  metricbeat.style.stroke: "#2ecc71"
+  metricbeat.style.font-color: "#c9f5dc"
+  api.style.fill: "#0b3320"
+  api.style.stroke: "#2ecc71"
+  api.style.font-color: "#c9f5dc"
+  ksm.style.fill: "#0b3320"
+  ksm.style.stroke: "#2ecc71"
+  ksm.style.font-color: "#c9f5dc"
+  state.style.fill: "#0b3320"
+  state.style.stroke: "#2ecc71"
+  state.style.font-color: "#c9f5dc"
+
+  logs -> filebeat: "reads" { style.stroke: "#ff9f1c"; style.font-color: "#ffe2b8"; style.stroke-width: 3 }
+  nodes -> metricbeat: "collects" { style.stroke: "#2ecc71"; style.font-color: "#c9f5dc"; style.stroke-width: 3 }
+  api -> ksm: "object state" { style.stroke: "#2ecc71"; style.font-color: "#c9f5dc"; style.stroke-width: 3 }
+  ksm -> state: "scraped" { style.stroke: "#2ecc71"; style.font-color: "#c9f5dc"; style.stroke-width: 3 }
+}
+
+elk: "elk-server (192.168.100.12)" {
+  style.fill: "#0d1f45"
+  style.stroke: "#00b4d8"
+  style.font-color: "#9fe8ff"
+  style.border-radius: 12
+
+  logstash: "Logstash\nBeats input :5044"
+  es: "Elasticsearch\nHTTPS :9200"
+  kibana: "Kibana\n:5601"
+
+  logstash.style.fill: "#3a2208"
+  logstash.style.stroke: "#ff9f1c"
+  logstash.style.font-color: "#ffe2b8"
+  es.style.fill: "#0b2a45"
+  es.style.stroke: "#00b4d8"
+  es.style.font-color: "#d8f6ff"
+  kibana.style.fill: "#0b2a45"
+  kibana.style.stroke: "#00b4d8"
+  kibana.style.font-color: "#d8f6ff"
+
+  logstash -> es: "logs" { style.stroke: "#ff9f1c"; style.font-color: "#ffe2b8"; style.stroke-width: 3 }
+  es -> kibana: "queried by" { style.stroke: "#00b4d8"; style.font-color: "#d8f6ff"; style.stroke-width: 3 }
+}
+
+k8s.filebeat -> elk.logstash: "Beats :5044\n(logging pipeline)" { style.stroke: "#ff9f1c"; style.font-color: "#ffe2b8"; style.stroke-width: 3 }
+k8s.metricbeat -> elk.es: "HTTPS, direct\n(metrics pipeline)" { style.stroke: "#2ecc71"; style.font-color: "#c9f5dc"; style.stroke-width: 3 }
+k8s.state -> elk.es: "HTTPS, direct\n(state metrics)" { style.stroke: "#2ecc71"; style.font-color: "#c9f5dc"; style.stroke-width: 3 }
+
+legend: "Orange = logging pipeline (via Logstash)\nGreen = metrics pipelines (direct to Elasticsearch, never via Logstash)" {
+  shape: text
+  style.font-color: "#9fb4d8"
+  style.font-size: 16
+}
