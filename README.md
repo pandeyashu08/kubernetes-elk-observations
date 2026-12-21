@@ -54,9 +54,12 @@ flowchart LR
 
 ### Metrics Pipeline
 
-Metricbeat collects node, system, pod, container and volume metrics.
-A separate Metricbeat Deployment collects Kubernetes object-state metrics
-from kube-state-metrics.
+The Metricbeat DaemonSet runs on both Kubernetes nodes and collects
+node, system, pod, container and volume metrics.
+
+Kubernetes object-state metrics follow a separate collection path:
+kube-state-metrics exposes Kubernetes object information, and a dedicated
+Metricbeat state-collector Deployment collects those metrics.
 
 Metricbeat sends metrics **directly to Elasticsearch over HTTPS**.
 Metrics do **not** pass through Logstash.
